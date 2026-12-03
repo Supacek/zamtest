@@ -617,3 +617,78 @@
     opacity: .34;
     filter: drop-shadow(0 1px 2px rgba(255,255,255,.22));
 }
+
+/* ==========================================================
+   V6 – VĚTŠÍ VLOČKY, BLIKÁNÍ HVĚZDIČEK A PŮVODNÍ MODRÁ LIŠTA
+   Tento blok je záměrně až na konci, aby přepsal předchozí verze.
+   ========================================================== */
+
+/* Větší sněhové vločky – opakující se SVG vzor, bez JavaScriptu. */
+#main::before {
+    z-index: 20;
+    opacity: .43;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 240'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(43 48)'%3E%3Cpath d='M0 -21V21M-18 -10L18 10M18 -10L-18 10M-6 -15L0 -21L6 -15M-6 15L0 21L6 15M-12 -13L-18 -10L-16 -3M12 13L18 10L16 3M12 -13L18 -10L16 -3M-12 13L-18 10L-16 3'/%3E%3C/g%3E%3Cg transform='translate(194 166) scale(.72)'%3E%3Cpath d='M0 -21V21M-18 -10L18 10M18 -10L-18 10M-6 -15L0 -21L6 -15M-6 15L0 21L6 15M-12 -13L-18 -10L-16 -3M12 13L18 10L16 3M12 -13L18 -10L16 -3M-12 13L-18 10L-16 3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 280'%3E%3Cg fill='none' stroke='%23f8fdff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(245 45) scale(.62)'%3E%3Cpath d='M0 -21V21M-18 -10L18 10M18 -10L-18 10M-6 -15L0 -21L6 -15M-6 15L0 21L6 15M-12 -13L-18 -10L-16 -3M12 13L18 10L16 3M12 -13L18 -10L16 -3M-12 13L-18 10L-16 3'/%3E%3C/g%3E%3Cg transform='translate(92 210) scale(.48)'%3E%3Cpath d='M0 -21V21M-18 -10L18 10M18 -10L-18 10M-6 -15L0 -21L6 -15M-6 15L0 21L6 15M-12 -13L-18 -10L-16 -3M12 13L18 10L16 3M12 -13L18 -10L16 -3M-12 13L-18 10L-16 3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 34px 72px, rgba(255,255,255,.92) 0 1.7px, transparent 2.8px),
+      radial-gradient(circle at 160px 35px, rgba(255,255,255,.88) 0 1.5px, transparent 2.6px),
+      radial-gradient(circle at 210px 205px, rgba(255,255,255,.85) 0 1.8px, transparent 2.9px);
+    background-size: 260px 240px, 320px 280px, 210px 190px, 270px 240px, 310px 280px;
+    background-position: 0 -260px, 85px -360px, 20px -210px, -65px -330px, 140px -420px;
+    animation: zamet-large-snowfall 22s linear infinite;
+    filter: drop-shadow(0 1px 3px rgba(255,255,255,.35));
+}
+
+/* Hvězdičky v několika velikostech – jemně se rozsvěcují a pohasínají. */
+#main::after {
+    z-index: 21;
+    opacity: .55;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 220'%3E%3Cg fill='%23ffe9ad'%3E%3Cpath d='M38 12L42 29L59 34L42 39L38 56L33 39L17 34L33 29Z' opacity='.92'/%3E%3Cpath d='M171 62L174 73L186 77L174 80L171 92L167 80L156 77L167 73Z' opacity='.72'/%3E%3Cpath d='M91 166L96 183L113 188L96 193L91 210L86 193L69 188L86 183Z' opacity='.85'/%3E%3Cpath d='M228 153L231 163L241 166L231 170L228 180L224 170L214 166L224 163Z' opacity='.62'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='124' cy='28' r='2'/%3E%3Ccircle cx='210' cy='112' r='1.8'/%3E%3Ccircle cx='24' cy='128' r='1.6'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 280'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M270 25L274 38L287 42L274 46L270 59L266 46L253 42L266 38Z' opacity='.82'/%3E%3Cpath d='M82 220L85 230L96 234L85 237L82 248L78 237L68 234L78 230Z' opacity='.68'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 260px 220px, 340px 280px;
+    background-position: 0 0, 100px 80px;
+    animation: zamet-stars-twinkle 3.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 5px rgba(255,231,165,.58));
+}
+
+@keyframes zamet-large-snowfall {
+    from {
+        background-position: 0 -260px, 85px -360px, 20px -210px, -65px -330px, 140px -420px;
+    }
+    to {
+        background-position: 75px 900px, -95px 980px, -45px 820px, 80px 940px, -110px 1020px;
+    }
+}
+
+@keyframes zamet-stars-twinkle {
+    0%, 100% { opacity: .20; filter: drop-shadow(0 0 1px rgba(255,231,165,.20)); }
+    28% { opacity: .72; filter: drop-shadow(0 0 7px rgba(255,231,165,.82)); }
+    52% { opacity: .38; }
+    76% { opacity: .90; filter: drop-shadow(0 0 9px rgba(255,255,255,.90)); }
+}
+
+/* Spodní lišta zpět na PŮVODNÍ modrý vzhled ze style.css V12. */
+#ticker-bar {
+    position: relative;
+    overflow: visible;
+    background: linear-gradient(180deg, #0B347E, #04142B);
+    border-top: 1px solid rgba(255,255,255,.08);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 -8px 20px rgba(0,0,0,.40);
+}
+
+#ticker { color: #fff; }
+.ticker-green { color: #20F078; }
+.ticker-yellow { color: #FFD43D; }
+.ticker-blue { color: #48BEFF; }
+.ticker-orange { color: #FF9800; }
+.divider { color: rgba(255,255,255,.35); }
+
+@media (prefers-reduced-motion: reduce) {
+    #main::before,
+    #main::after {
+        animation: none !important;
+    }
+}
