@@ -1,125 +1,128 @@
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(76, 158, 118, .32), transparent 72%),
+        linear-gradient(150deg, #164b57 0%, #0b3154 62%, #082344 100%);
+    border: 1px solid rgba(241, 211, 143, .75);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 0 22px rgba(228,196,125,.07),
+        0 0 0 1px rgba(228,196,125,.10),
+        0 8px 20px rgba(0,0,0,.34);
+}
 
 .clock-title {
-    color: #e7cd98;
+    color: #f0d99e;
+    letter-spacing: 2.4px;
+    text-shadow: 0 0 8px rgba(228,196,125,.22);
 }
 
 #clock {
-    color: var(--xmas-ice);
-    text-shadow: 0 0 13px rgba(114, 217, 241, .30);
+    color: #81ecf1;
+    text-shadow:
+        0 0 9px rgba(129,236,241,.48),
+        0 0 22px rgba(129,236,241,.18);
 }
 
-/* ----------------------------------------------------------
-   TEXTY A VÁNOČNÍ ODPOČET
-   ---------------------------------------------------------- */
-
+/* Texty – teplejší odstín */
 #nameday-title,
 #ua-title,
 #holiday-title,
 #countdown-title,
 #vacation-title,
 #weather-title {
-    color: #b7cce5;
+    color: #c4d7e6;
 }
 
-#nameday {
-    color: #fff;
-}
+#date { color: #fff8e9; }
+#nameday { color: #fff; }
+#ua-nameday { color: #ffda79; }
+#holiday { color: #ffaaa0; }
+#vacation { color: #e5c4ff; }
 
-#ua-nameday {
-    color: #f0d477;
-}
-
-#holiday {
-    color: #ffaaa0;
-}
-
+/* Odpočet do Vánoc – zřetelně slavnostní zlatá */
 #countdown {
-    color: #f0d18b;
-    text-shadow: 0 0 13px rgba(240, 209, 139, .22);
+    color: #ffda83;
+    text-shadow:
+        0 0 8px rgba(255,218,131,.42),
+        0 0 20px rgba(255,190,84,.18);
 }
 
-#vacation {
-    color: #d9b8f5;
+#countdown-title::before {
+    content: "✦ ";
+    color: #f2c96f;
+}
+
+#countdown-title::after {
+    content: " ✦";
+    color: #f2c96f;
 }
 
 #weather::first-line {
     color: var(--xmas-ice);
 }
 
-/* ----------------------------------------------------------
-   IKONY – ponechává původní barevné významy a SVG
-   ---------------------------------------------------------- */
-
+/* Ikonky zachovají původní barvy, dostanou jemný zlatý lem */
 .icon-box {
-    border: 1px solid rgba(255,255,255,.16);
+    border: 1px solid rgba(255, 225, 160, .42);
     box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.27),
-        0 6px 13px rgba(0,0,0,.27);
+        inset 0 1px 0 rgba(255,255,255,.30),
+        0 0 0 2px rgba(228,196,125,.06),
+        0 6px 14px rgba(0,0,0,.30);
 }
 
-/* ----------------------------------------------------------
-   ČASOVAČ PREZENTACE
-   ---------------------------------------------------------- */
+/* Jemné sváteční zvýraznění červené a zelené ikony – bez změny velikosti */
+.icon-box.green {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 13px rgba(47, 207, 117, .20), 0 6px 14px rgba(0,0,0,.3);
+}
+.icon-box.red {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 13px rgba(220, 82, 72, .18), 0 6px 14px rgba(0,0,0,.3);
+}
 
+/* PRAVÁ PREZENTAČNÍ PLOCHA: záměrně bez překryvu, filtrů a animací.
+   Reklamní obrázky a iframe zůstávají plně viditelné. */
+#content {
+    background: #111827;
+}
+#content::before,
+#content::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Časovač – zlatý sváteční kroužek */
 #slideTimer {
-    border: 1px solid rgba(223, 193, 132, .68);
-    background: rgba(4, 20, 39, .76);
+    border: 1px solid rgba(245, 215, 145, .9);
+    background: rgba(7, 32, 51, .88);
     box-shadow:
-        0 0 0 3px rgba(223,193,132,.075),
-        0 0 18px rgba(0,0,0,.40);
+        0 0 0 3px rgba(228,196,125,.15),
+        0 0 18px rgba(228,196,125,.22),
+        0 5px 18px rgba(0,0,0,.42);
 }
+.timer-progress { stroke: #f2d184; }
+#timerText { color: #fff2cf; }
 
-.timer-progress {
-    stroke: var(--xmas-gold);
-}
-
-#timerText {
-    color: #fff4dc;
-}
-
-/* ----------------------------------------------------------
-   SPODNÍ INFORMAČNÍ LIŠTA
-   ---------------------------------------------------------- */
-
+/* SPODNÍ LIŠTA – tmavě zelená se zlatým horním lemem */
 #ticker-bar {
     background:
-        linear-gradient(90deg, rgba(27,118,89,.16), transparent 22%, transparent 78%, rgba(223,193,132,.10)),
-        linear-gradient(180deg, #103b67 0%, #061a34 100%);
-    border-top: 1px solid rgba(223, 193, 132, .42);
+        radial-gradient(ellipse at 50% 0%, rgba(67, 133, 87, .28), transparent 66%),
+        linear-gradient(180deg, #174b3c 0%, #082b2d 52%, #061b2b 100%);
+    border-top: 2px solid rgba(228,196,125,.78);
     box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.07),
-        0 -8px 20px rgba(0,0,0,.36);
+        inset 0 1px 0 rgba(255,255,255,.10),
+        0 -7px 22px rgba(0,0,0,.40);
 }
 
-#ticker {
-    color: #f5f6fa;
+#ticker { color: #fff8e9; }
+.ticker-green { color: #75e0a2; }
+.ticker-yellow { color: #ffdc86; }
+.ticker-blue { color: #91e2f5; }
+.ticker-orange { color: #ffb96f; }
+.divider { color: rgba(239, 213, 158, .68); }
+
+/* Jemné sváteční oddělovače v tickeru */
+.divider::before,
+.divider::after {
+    color: rgba(228,196,125,.72);
 }
 
-.ticker-green {
-    color: #65dfa0;
-}
-
-.ticker-yellow {
-    color: #f0d18b;
-}
-
-.ticker-blue {
-    color: #75d7f0;
-}
-
-.ticker-orange {
-    color: #f2b77f;
-}
-
-.divider {
-    color: rgba(223, 193, 132, .48);
-}
-
-/* ----------------------------------------------------------
-   PRAVÁ PREZENTAČNÍ PLOCHA
-
-   Záměrně ji nepřekrýváme sněžením ani dekorativní vrstvou.
-   Obrázky a obsah iframe tak zůstanou plně viditelné.
-   ---------------------------------------------------------- */
-
-/* Přístupnost: CSS nepřidává žádné nové animace. */
+/* Při omezení pohybu nezapínáme žádné animace */
+@media (prefers-reduced-motion: reduce) {
